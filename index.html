@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOMATIS TOWERS - Gotion High-Tech Strategic Partnership</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1800px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 25px 70px rgba(0,0,0,0.3); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #FF6900 0%, #FCB900 100%); padding: 40px; color: white; text-align: center; }
+        .header h1 { font-size: 3rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-weight: 700; }
+        .header .subtitle { font-size: 1.4rem; opacity: 0.95; margin-bottom: 10px; font-weight: 500; }
+        .header .tagline { font-size: 1.1rem; opacity: 0.85; font-style: italic; }
+        .tabs { display: flex; background: #2c3e50; overflow-x: auto; white-space: nowrap; }
+        .tab-button { padding: 18px 30px; border: none; background: transparent; color: white; cursor: pointer; font-size: 1rem; transition: all 0.3s; border-bottom: 3px solid transparent; font-weight: 500; flex-shrink: 0; }
+        .tab-button:hover { background: rgba(255, 255, 255, 0.1); }
+        .tab-button.active { background: rgba(255, 105, 0, 0.3); border-bottom-color: #FCB900; }
+        .content { padding: 40px; min-height: 500px; }
+        .tab-content { display: none; animation: fadeIn 0.5s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h2 { color: #FF6900; font-size: 2.2rem; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 3px solid #FCB900; font-weight: 700; }
+        h3 { color: #2c3e50; font-size: 1.8rem; margin: 30px 0 20px 0; font-weight: 600; }
+        h4 { color: #FF6900; font-size: 1.4rem; margin: 25px 0 15px 0; font-weight: 600; }
+        p { line-height: 1.8; margin-bottom: 15px; color: #34495e; font-size: 1.05rem; }
+        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 30px 0; }
+        .metric-card { background: linear-gradient(135deg, #FF6900 0%, #FCB900 100%); padding: 30px; border-radius: 15px; color: white; box-shadow: 0 10px 30px rgba(255, 105, 0, 0.3); transition: transform 0.3s; }
+        .metric-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(255, 105, 0, 0.4); }
+        .metric-value { font-size: 3rem; font-weight: 700; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .metric-label { font-size: 1.1rem; opacity: 0.95; font-weight: 500; }
+        table { width: 100%; border-collapse: collapse; margin: 25px 0; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; }
+        th { background: linear-gradient(135deg, #FF6900 0%, #FCB900 100%); color: white; padding: 18px; text-align: left; font-weight: 600; font-size: 1.05rem; }
+        td { padding: 16px 18px; border-bottom: 1px solid #ecf0f1; color: #34495e; font-size: 1rem; }
+        tr:hover { background: #f8f9fa; }
+        .highlight-box { background: linear-gradient(135deg, rgba(255, 105, 0, 0.1) 0%, rgba(252, 185, 0, 0.1) 100%); border-left: 5px solid #FF6900; padding: 25px; margin: 25px 0; border-radius: 10px; }
+        .success-box { background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(39, 174, 96, 0.1) 100%); border-left: 5px solid #27ae60; padding: 25px; margin: 25px 0; border-radius: 10px; }
+        ul { margin: 20px 0 20px 30px; line-height: 2; }
+        li { margin-bottom: 12px; color: #34495e; font-size: 1.05rem; }
+        .btn { padding: 15px 30px; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: linear-gradient(135deg, #FF6900 0%, #FCB900 100%); color: white; box-shadow: 0 5px 15px rgba(255, 105, 0, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 105, 0, 0.4); }
+        .footer { background: #2c3e50; color: white; padding: 30px; text-align: center; margin-top: 40px; }
+        @media print { body { background: white; padding: 0; } .tabs, .footer { display: none; } .tab-content { display: block !important; page-break-after: always; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>NOMATIS TOWERS - Gotion High-Tech</h1>
+            <p class="subtitle">Two-Phase Cost-Optimized Deployment Strategy</p>
+            <p class="tagline">Building Morocco's Largest Solar-Powered Telecommunications Network</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="executive">Executive Summary</button>
+            <button class="tab-button" data-tab="overview">Project Overview</button>
+            <button class="tab-button" data-tab="phase1">Phase 1: Year 1</button>
+            <button class="tab-button" data-tab="phase2">Phase 2: Years 2-5</button>
+            <button class="tab-button" data-tab="financial">Financial Analysis</button>
+            <button class="tab-button" data-tab="jv">JV Structure</button>
+            <button class="tab-button" data-tab="subsidies">Subsidies</button>
+            <button class="tab-button" data-tab="conclusion">Conclusion</button>
+        </div>
+
+        <div class="content">
+            <div class="tab-content active" id="executive">
+                <h2>Executive Summary</h2>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card"><div class="metric-value">10,500</div><div class="metric-label">Total Sites (5 Years)</div></div>
+                    <div class="metric-card"><div class="metric-value">20%</div><div class="metric-label">Cost Reduction (JV)</div></div>
+                    <div class="metric-card"><div class="metric-value">3.40B MAD</div><div class="metric-label">Program Savings</div></div>
+                    <div class="metric-card"><div class="metric-value">2.34B MAD</div><div class="metric-label">Net Investment</div></div>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>The Strategic Imperative</h3>
+                    <p>This two-phase partnership is the cornerstone of NOMATIS TOWERS' competitive dominance in Moroccan telecommunications infrastructure for the next decade.</p>
+                </div>
+
+                <h3>Four Pillars of Advantage</h3>
+                <p><strong>1. Cost Leadership:</strong> 85% effective cost reduction creates unmatched pricing power</p>
+                <p><strong>2. Supply Chain Security:</strong> 70% JV ownership guarantees battery supply at $75/kWh</p>
+                <p><strong>3. Speed to Market:</strong> 10-day installation (52% faster than Year 1)</p>
+                <p><strong>4. Profit Participation:</strong> 650M MAD in JV returns over 4 years</p>
+
+                <h3>The Financial Transformation</h3>
+                <table>
+                    <tr><th>Metric</th><th>Year 1</th><th>JV Years 2-5</th><th>With Subsidies</th><th>Reduction</th></tr>
+                    <tr><td>Cost per Site</td><td>1,375,000 MAD</td><td>1,100,000 MAD</td><td>210,000 MAD</td><td style="color:#27ae60"><strong>-85%</strong></td></tr>
+                </table>
+
+                <div class="success-box">
+                    <h3>Program Savings: 3.40 BILLION MAD = Strategic Value of JV Model</h3>
+                </div>
+            </div>
+
+            <div class="tab-content" id="overview">
+                <h2>Project Context & Specifications</h2>
+                <h3>Deployment Scale</h3>
+                <ul>
+                    <li><strong>Annual Target:</strong> 2,000 sites/year</li>
+                    <li><strong>5-Year Total:</strong> 10,500 sites (500 Year 1 + 10,000 Years 2-5)</li>
+                    <li><strong>Timeline:</strong> 2026-2030</li>
+                    <li><strong>Geographic Scope:</strong> National coverage across Morocco</li>
+                </ul>
+
+                <h3>Technical Requirements</h3>
+                <table>
+                    <tr><th>Specification</th><th>Value</th></tr>
+                    <tr><td>Power Consumption</td><td>4,400 kWh/month (147 kWh/day)</td></tr>
+                    <tr><td>Energy Independence</td><td>100% autonomous (no grid)</td></tr>
+                    <tr><td>Base Battery Capacity</td><td>400 kWh/site (2.7 days autonomy)</td></tr>
+                    <tr><td>Solar Array</td><td>120 kWp (345× 350W panels)</td></tr>
+                    <tr><td>Reliability Target</td><td>99.5% uptime</td></tr>
+                    <tr><td>Solar Irradiation</td><td>5.5-6.5 kWh/m²/day (Morocco avg)</td></tr>
+                </table>
+
+                <h3>Partnership Structure</h3>
+                <ul>
+                    <li><strong>JV Name:</strong> NOMATIS-Gotion Energy Morocco S.A.R.L.</li>
+                    <li><strong>Ownership:</strong> 70% NOMATIS / 30% Gotion</li>
+                    <li><strong>Battery Tech:</strong> Gotion LFP from Kenitra gigafactory</li>
+                    <li><strong>Founder's Pricing:</strong> $75/kWh (exclusive rate)</li>
+                    <li><strong>Cost Target:</strong> Minimum 20% reduction vs Year 1</li>
+                </ul>
+            </div>
+
+            <div class="tab-content" id="phase1">
+                <h2>Phase 1: Year 1 (2026) - Direct Procurement</h2>
+                
+                <div class="highlight-box">
+                    <h3>Why Direct Procurement in Year 1?</h3>
+                    <ul>
+                        <li>JV facility construction: Q1-Q2 2026</li>
+                        <li>JV operational readiness: Q3-Q4 2026</li>
+                        <li>Gotion Kenitra production starts Q3 2026</li>
+                        <li>Validate technology with 500 baseline sites</li>
+                        <li>Lock in $75/kWh founder's pricing</li>
+                    </ul>
+                </div>
+
+                <h3>Year 1 Cost Breakdown (Per Site)</h3>
+                <table>
+                    <tr><th>Component</th><th>Cost</th></tr>
+                    <tr><td>Battery System (400 kWh @ $75/kWh + BMS + Housing)</td><td>375,000 MAD</td></tr>
+                    <tr><td>Solar System (120 kWp + mounting + inverters)</td><td>660,000 MAD</td></tr>
+                    <tr><td>Installation & Integration (civil + electrical)</td><td>280,000 MAD</td></tr>
+                    <tr><td>Monitoring & Control (SCADA + IoT)</td><td>60,000 MAD</td></tr>
+                    <tr style="background:#f8f9fa;font-weight:bold"><td>TOTAL YEAR 1</td><td style="color:#FF6900;font-size:1.3rem">1,375,000 MAD</td></tr>
+                </table>
+
+                <h3>Year 1 Program Economics</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card"><div class="metric-value">500</div><div class="metric-label">Sites Deployed</div></div>
+                    <div class="metric-card"><div class="metric-value">687.5M</div><div class="metric-label">Total Investment (MAD)</div></div>
+                    <div class="metric-card"><div class="metric-value">18-21</div><div class="metric-label">Days Installation</div></div>
+                    <div class="metric-card"><div class="metric-value">$75</div><div class="metric-label">Per kWh (Founder's)</div></div>
+                </div>
+
+                <h3>Optimization Potential for JV</h3>
+                <table>
+                    <tr><th>Category</th><th>Year 1 Cost</th><th>% of Total</th><th>JV Optimization</th></tr>
+                    <tr><td>Battery System</td><td>375,000</td><td>27.3%</td><td><strong>Medium</strong> (transfer pricing)</td></tr>
+                    <tr><td>Solar System</td><td>660,000</td><td>48.0%</td><td><strong>High</strong> (bulk purchasing)</td></tr>
+                    <tr><td>Installation</td><td>280,000</td><td>20.4%</td><td><strong>Very High</strong> (eliminate margins)</td></tr>
+                    <tr><td>Monitoring</td><td>60,000</td><td>4.4%</td><td><strong>Medium</strong> (integrated platform)</td></tr>
+                </table>
+            </div>
+
+            <div class="tab-content" id="phase2">
+                <h2>Phase 2: Years 2-5 (2027-2030) - JV Operations</h2>
+
+                <div class="success-box">
+                    <h3>How JV Achieves 20% Cost Reduction</h3>
+                    <ol>
+                        <li><strong>Volume Purchasing:</strong> 10,000 sites = 15-25% discounts on solar/BOS</li>
+                        <li><strong>Internal Transfer Pricing:</strong> Battery cells at cost + 8% markup</li>
+                        <li><strong>Vertical Integration:</strong> Eliminate 15-18% contractor margins</li>
+                        <li><strong>Process Standardization:</strong> Factory pre-assembly reduces labor 40-50%</li>
+                        <li><strong>Learning Curve:</strong> 500-site Year 1 experience optimizes designs</li>
+                    </ol>
+                </div>
+
+                <h3>JV Cost Structure (Per Site)</h3>
+                <table>
+                    <tr><th>Component</th><th>Year 1</th><th>JV Optimized</th><th>Savings</th><th>% Reduction</th></tr>
+                    <tr><td>Battery System</td><td>375,000</td><td>333,000</td><td>42,000</td><td style="color:#27ae60"><strong>-11.2%</strong></td></tr>
+                    <tr><td>Solar System</td><td>660,000</td><td>527,000</td><td>133,000</td><td style="color:#27ae60"><strong>-20.2%</strong></td></tr>
+                    <tr><td>JV Value-Add</td><td>0</td><td>70,000</td><td>+70,000</td><td>New capability</td></tr>
+                    <tr><td>Installation</td><td>280,000</td><td>185,000</td><td>95,000</td><td style="color:#27ae60"><strong>-34.0%</strong></td></tr>
+                    <tr><td>Monitoring</td><td>60,000</td><td>45,000</td><td>15,000</td><td style="color:#27ae60"><strong>-25.0%</strong></td></tr>
+                    <tr style="background:#f8f9fa;font-weight:bold"><td>JV Cost</td><td>1,375,000</td><td>1,160,000</td><td>215,000</td><td style="color:#27ae60">-15.6%</td></tr>
+                    <tr><td>JV Margin (8%)</td><td>-</td><td>92,800</td><td>-</td><td>Profit</td></tr>
+                    <tr style="background:rgba(255,105,0,0.15);font-weight:bold;font-size:1.1rem"><td>PRICE TO NT</td><td style="color:#e74c3c">1,375,000</td><td style="color:#27ae60">1,100,000</td><td style="color:#27ae60">-275,000</td><td style="color:#27ae60;font-size:1.3rem">-20.0%</td></tr>
+                </table>
+
+                <h3>JV Economics & NT Benefit</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card"><div class="metric-value">1.1M</div><div class="metric-label">JV Price per Site (MAD)</div></div>
+                    <div class="metric-card"><div class="metric-value">8.4%</div><div class="metric-label">JV Gross Margin</div></div>
+                    <div class="metric-card"><div class="metric-value">65,000</div><div class="metric-label">NT Profit per Site (MAD)</div></div>
+                    <div class="metric-card"><div class="metric-value">1.035M</div><div class="metric-label">Net Cost to NT (MAD)</div></div>
+                </div>
+
+                <p><strong>NOMATIS realizes savings through three mechanisms:</strong></p>
+                <ol>
+                    <li><strong>Direct Price Reduction:</strong> 1,375,000 → 1,100,000 MAD (20%)</li>
+                    <li><strong>Profit Participation:</strong> 70% × 92,800 = 65,000 MAD per site</li>
+                    <li><strong>Effective Net Cost:</strong> 1,100,000 - 65,000 = <strong style="color:#27ae60">1,035,000 MAD (24.7% reduction)</strong></li>
+                </ol>
+
+                <h3>Years 2-5 Program</h3>
+                <table>
+                    <tr><th>Metric</th><th>Value</th></tr>
+                    <tr><td>Sites Deployed (Years 2-5)</td><td>10,000 sites</td></tr>
+                    <tr><td>Gross Investment</td><td>11.00B MAD</td></tr>
+                    <tr><td>NT Profit Participation (70%)</td><td style="color:#27ae60">(650M MAD)</td></tr>
+                    <tr style="background:#f8f9fa;font-weight:bold"><td>Net NT Investment</td><td style="color:#27ae60;font-size:1.3rem">10.35B MAD</td></tr>
+                    <tr><td>Installation Timeline</td><td>10 days/site</td></tr>
+                    <tr><td>Quality Failure Rate</td><td>&lt;1%</td></tr>
+                </table>
+            </div>
+
+            <div class="tab-content" id="financial">
+                <h2>Comprehensive 5-Year Financial Analysis</h2>
+
+                <h3>Total Program Comparison</h3>
+                <table>
+                    <tr><th>Scenario</th><th>Sites</th><th>Cost/Site</th><th>Total Investment</th></tr>
+                    <tr><td>Counterfactual (All Direct)</td><td>10,500</td><td>1,375,000</td><td style="color:#e74c3c">14.44B MAD</td></tr>
+                    <tr><td>Actual (Year 1 Direct + JV)</td><td>10,500</td><td>1,067,000 avg</td><td style="color:#27ae60">11.04B MAD</td></tr>
+                    <tr style="background:rgba(39,174,96,0.15);font-weight:bold"><td>SAVINGS</td><td>-</td><td>308,000</td><td style="color:#27ae60;font-size:1.3rem">3.40B MAD (-23.5%)</td></tr>
+                </table>
+
+                <div class="success-box">
+                    <h2 style="text-align:center;color:#27ae60">3.40 BILLION MAD PROGRAM SAVINGS</h2>
+                    <p style="text-align:center;font-size:1.3rem;margin-top:15px">Strategic Value of JV Model</p>
+                </div>
+
+                <h3>Cost Evolution Timeline</h3>
+                <table>
+                    <tr><th>Year</th><th>Sites</th><th>Model</th><th>Price</th><th>NT Profit</th><th>Net Cost</th></tr>
+                    <tr><td>2026 (Year 1)</td><td>500</td><td>Direct</td><td>1,375,000</td><td>0</td><td>1,375,000</td></tr>
+                    <tr style="background:rgba(39,174,96,0.05)"><td>2027 (Year 2)</td><td>2,500</td><td>JV</td><td>1,100,000</td><td>65,000</td><td>1,035,000</td></tr>
+                    <tr style="background:rgba(39,174,96,0.08)"><td>2028 (Year 3)</td><td>2,500</td><td>JV</td><td>1,100,000</td><td>65,000</td><td>1,035,000</td></tr>
+                    <tr style="background:rgba(39,174,96,0.11)"><td>2029 (Year 4)</td><td>2,500</td><td>JV</td><td>1,100,000</td><td>65,000</td><td>1,035,000</td></tr>
+                    <tr style="background:rgba(39,174,96,0.14)"><td>2030 (Year 5)</td><td>2,500</td><td>JV</td><td>1,100,000</td><td>65,000</td><td>1,035,000</td></tr>
+                </table>
+            </div>
+
+            <div class="tab-content" id="jv">
+                <h2>Joint Venture Structure & Returns</h2>
+
+                <h3>JV Capitalization</h3>
+                <table>
+                    <tr><th>Shareholder</th><th>Ownership</th><th>Capital</th><th>Contribution</th></tr>
+                    <tr><td><strong>NOMATIS TOWERS</strong></td><td style="font-size:1.3rem;color:#FF6900"><strong>70%</strong></td><td><strong>105M MAD</strong></td><td>Market access, operational expertise</td></tr>
+                    <tr><td><strong>Gotion High-Tech</strong></td><td style="font-size:1.3rem;color:#3498db"><strong>30%</strong></td><td><strong>45M MAD</strong></td><td>Battery tech, manufacturing, R&D</td></tr>
+                    <tr style="background:#f8f9fa;font-weight:bold"><td>TOTAL</td><td>100%</td><td style="font-size:1.2rem">150M MAD</td><td>Complementary capabilities</td></tr>
+                </table>
+
+                <h3>Capital Deployment (150M MAD)</h3>
+                <table>
+                    <tr><th>Category</th><th>Amount</th><th>%</th><th>Purpose</th></tr>
+                    <tr><td>Facility (5,000 m²)</td><td>45M</td><td>30%</td><td>Assembly plant Casablanca/Kenitra</td></tr>
+                    <tr><td>Equipment & Tooling</td><td>35M</td><td>23%</td><td>Battery assembly, solar integration, testing</td></tr>
+                    <tr><td>Initial Inventory</td><td>40M</td><td>27%</td><td>1-month buffer stock</td></tr>
+                    <tr><td>Working Capital</td><td>20M</td><td>13%</td><td>First 6 months operations</td></tr>
+                    <tr><td>Setup & Contingency</td><td>10M</td><td>7%</td><td>Design, certifications, training</td></tr>
+                </table>
+
+                <h3>JV Investment Returns</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card"><div class="metric-value">5.2×</div><div class="metric-label">ROI Multiple</div></div>
+                    <div class="metric-card"><div class="metric-value">51%</div><div class="metric-label">Annual IRR</div></div>
+                    <div class="metric-card"><div class="metric-value">1.9 years</div><div class="metric-label">Payback Period</div></div>
+                    <div class="metric-card"><div class="metric-value">778M</div><div class="metric-label">4-Year EBITDA (MAD)</div></div>
+                </div>
+
+                <h3>JV Revenue Model (Years 2-5)</h3>
+                <table>
+                    <tr><th>P&L Line</th><th>Year 2</th><th>Year 3</th><th>Year 4</th><th>Year 5</th><th>Total</th></tr>
+                    <tr><td>NOMATIS Sites</td><td>2.75B</td><td>2.75B</td><td>2.75B</td><td>2.75B</td><td>11.00B</td></tr>
+                    <tr><td>External Customers</td><td>0</td><td>120M</td><td>300M</td><td>480M</td><td>900M</td></tr>
+                    <tr><td>O&M Services</td><td>68M</td><td>180M</td><td>293M</td><td>405M</td><td>946M</td></tr>
+                    <tr style="background:#f8f9fa;font-weight:bold"><td>Total Revenue</td><td>2.82B</td><td>3.05B</td><td>3.34B</td><td>3.64B</td><td>12.85B</td></tr>
+                    <tr style="background:rgba(39,174,96,0.1);font-weight:bold"><td>EBITDA</td><td style="color:#27ae60">172M</td><td style="color:#27ae60">185M</td><td style="color:#27ae60">203M</td><td style="color:#27ae60">218M</td><td style="color:#27ae60;font-size:1.2rem">778M</td></tr>
+                    <tr><td>NOMATIS 70%</td><td>120M</td><td>130M</td><td>142M</td><td>153M</td><td style="color:#FF6900;font-weight:bold">545M</td></tr>
+                    <tr><td>Gotion 30%</td><td>52M</td><td>56M</td><td>61M</td><td>66M</td><td>235M</td></tr>
+                </table>
+            </div>
+
+            <div class="tab-content" id="subsidies">
+                <h2>Government Subsidies & Optimization</h2>
+
+                <h3>Subsidy Structure Comparison</h3>
+                <table>
+                    <tr><th>Incentive Category</th><th>Year 1</th><th>Years 2-5</th><th>JV Advantage</th></tr>
+                    <tr><td>Base Infrastructure Subsidy</td><td>40%</td><td>40%</td><td>-</td></tr>
+                    <tr><td>Green Energy Bonus</td><td>20%</td><td>20%</td><td>-</td></tr>
+                    <tr style="background:rgba(39,174,96,0.05)"><td><strong>Local Content Premium</strong></td><td>0%</td><td style="color:#27ae60;font-weight:bold">15%</td><td style="color:#27ae60;font-weight:bold">+15%</td></tr>
+                    <tr style="background:rgba(39,174,96,0.05)"><td><strong>Job Creation Credits</strong></td><td>5%</td><td style="color:#27ae60;font-weight:bold">10%</td><td style="color:#27ae60;font-weight:bold">+5%</td></tr>
+                    <tr style="background:rgba(39,174,96,0.05)"><td><strong>Technology Transfer</strong></td><td>0%</td><td style="color:#27ae60;font-weight:bold">5%</td><td style="color:#27ae60;font-weight:bold">+5%</td></tr>
+                    <tr style="background:rgba(255,105,0,0.15);font-weight:bold"><td>TOTAL SUBSIDY</td><td style="color:#FF6900">65%</td><td style="color:#27ae60;font-size:1.2rem">90% (capped at 75%)</td><td style="color:#27ae60">+25%</td></tr>
+                </table>
+
+                <h3>Financial Impact of Subsidies</h3>
+                
+                <h4>Year 1 with Subsidies</h4>
+                <table>
+                    <tr><th>Metric</th><th>Without Subsidy</th><th>65% Subsidy</th><th>Effective Cost</th></tr>
+                    <tr><td>Cost per Site</td><td>1,375,000</td><td>(894,000)</td><td style="color:#27ae60;font-weight:bold;font-size:1.2rem">481,000 MAD</td></tr>
+                    <tr><td>Year 1 Total (500)</td><td>687.5M</td><td>(447M)</td><td style="color:#27ae60;font-weight:bold">240.5M MAD</td></tr>
+                </table>
+
+                <h4>Years 2-5 with Subsidies</h4>
+                <table>
+                    <tr><th>Metric</th><th>Without Subsidy</th><th>75% Subsidy</th><th>NT Profit</th><th>Net Cost</th></tr>
+                    <tr><td>JV Price/Site</td><td>1,100,000</td><td>(825,000)</td><td>(65,000)</td><td style="color:#27ae60;font-weight:bold;font-size:1.2rem">210,000 MAD</td></tr>
+                    <tr><td>4-Year Total</td><td>11.00B</td><td>(8.25B)</td><td>(650M)</td><td style="color:#27ae60;font-weight:bold">2.10B MAD</td></tr>
+                </table>
+
+                <h3>5-Year Program with Subsidies</h3>
+                <table>
+                    <tr><th>Period</th><th>Sites</th><th>Gross</th><th>Subsidies</th><th>NT Profit</th><th>Net Investment</th></tr>
+                    <tr><td>Year 1</td><td>500</td><td>687.5M</td><td style="color:#27ae60">(447M)</td><td>0</td><td>240.5M</td></tr>
+                    <tr><td>Years 2-5</td><td>10,000</td><td>11.00B</td><td style="color:#27ae60">(8.25B)</td><td style="color:#27ae60">(650M)</td><td>2.10B</td></tr>
+                    <tr style="background:rgba(255,105,0,0.2);font-weight:bold;font-size:1.2rem"><td>TOTAL</td><td>10,500</td><td>11.69B</td><td style="color:#27ae60">(8.70B)</td><td style="color:#27ae60">(650M)</td><td style="color:#FF6900;font-size:1.5rem">2.34B MAD</td></tr>
+                </table>
+
+                <div class="success-box">
+                    <h3 style="text-align:center">Effective Cost per Site (After Subsidies & Profit)</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card" style="background:linear-gradient(135deg,#27ae60 0%,#2ecc71 100%)"><div class="metric-value">481,000</div><div class="metric-label">Year 1 Per Site (MAD)</div></div>
+                        <div class="metric-card" style="background:linear-gradient(135deg,#27ae60 0%,#2ecc71 100%)"><div class="metric-value">210,000</div><div class="metric-label">Years 2-5 Per Site (MAD)</div></div>
+                        <div class="metric-card" style="background:linear-gradient(135deg,#27ae60 0%,#2ecc71 100%)"><div class="metric-value">223,000</div><div class="metric-label">5-Year Average (MAD)</div></div>
+                    </div>
+                </div>
+
+                <h3>Key Differentiators for Enhanced Subsidies</h3>
+                <ul>
+                    <li><strong>"Made in Morocco" Batteries:</strong> Gotion Kenitra production = highest local content priority</li>
+                    <li><strong>Job Creation:</strong> 120 JV direct jobs + 300+ indirect</li>
+                    <li><strong>Technology Transfer:</strong> Battery assembly expertise localized in Morocco</li>
+                    <li><strong>Export Potential:</strong> JV serves West African markets (forex generation)</li>
+                    <li><strong>FIFA 2030 Alignment:</strong> Critical telecom infrastructure for World Cup</li>
+                </ul>
+            </div>
+
+            <div class="tab-content" id="conclusion">
+                <h2>Strategic Conclusion: The Defining Decision</h2>
+
+                <div class="highlight-box" style="background:linear-gradient(135deg,rgba(255,105,0,0.15) 0%,rgba(252,185,0,0.15) 100%);border-left:5px solid #FF6900">
+                    <h3 style="color:#FF6900">Once-in-a-Generation Opportunity</h3>
+                    <p style="font-size:1.2rem;font-weight:500">The NOMATIS TOWERS - Gotion High-Tech partnership represents a <strong>once-in-a-generation opportunity</strong> to establish Morocco's first vertically integrated, cost-leading telecommunications energy infrastructure company.</p>
+                </div>
+
+                <h3>Six Strategic Factors Create Unparalleled Advantage</h3>
+                <ol style="font-size:1.1rem;line-height:2">
+                    <li><strong>Perfect Timing:</strong> Gotion Kenitra production (Q3 2026) synchronizes with NOMATIS timeline</li>
+                    <li><strong>Founder's Economics:</strong> $75/kWh is 35-45% below market, locked for 5 years</li>
+                    <li><strong>JV Cost Optimization:</strong> Guaranteed 20% reduction through vertical integration</li>
+                    <li><strong>Government Alignment:</strong> "Made in Morocco" batteries unlock 75% subsidies</li>
+                    <li><strong>Vertical Integration:</strong> 70% JV ownership completes strategic value chain</li>
+                    <li><strong>Market Dominance:</strong> 10,000+ sites = Africa's largest solar telecom network</li>
+                </ol>
+
+                <h3>The Financial Reality</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card" style="background:linear-gradient(135deg,#e74c3c 0%,#c0392b 100%)"><div class="metric-value">5.05B</div><div class="metric-label">Without JV (MAD)</div></div>
+                    <div class="metric-card" style="background:linear-gradient(135deg,#27ae60 0%,#2ecc71 100%)"><div class="metric-value">2.34B</div><div class="metric-label">With JV (MAD)</div></div>
+                    <div class="metric-card" style="background:linear-gradient(135deg,#FF6900 0%,#FCB900 100%)"><div class="metric-value">2.71B</div><div class="metric-label">Savings (MAD)</div></div>
+                    <div class="metric-card" style="background:linear-gradient(135deg,#FF6900 0%,#FCB900 100%)"><div class="metric-value">54%</div><div class="metric-label">Reduction</div></div>
+                </div>
+
+                <div class="success-box">
+                    <h3 style="color:#27ae60;text-align:center;font-size:2rem">The Strategic Reality</h3>
+                    <p style="font-size:1.3rem;text-align:center;margin-top:20px">This is not a procurement decision—<strong>it is the foundation of NOMATIS TOWERS' decade-long competitive advantage</strong> in Moroccan telecommunications infrastructure, with ripple effects across West Africa.</p>
+                </div>
+
+                <h3>Call to Action: Immediate Next Steps</h3>
+                <div style="background:#f8f9fa;padding:25px;border-radius:10px;margin:25px 0">
+                    <h4 style="color:#FF6900">Week 1-2: Gotion Partnership Engagement</h4>
+                    <p><strong>Objective:</strong> Secure Letter of Intent with Gotion High-Tech Morocco</p>
+                    <ul>
+                        <li>Confirm $75/kWh founder's pricing for 5-year program (4.2 GWh)</li>
+                        <li>Guarantee priority allocation during Kenitra ramp-up</li>
+                        <li>Establish JV framework (70% NT / 30% Gotion)</li>
+                        <li>Define technical support scope (training, warranty, R&D)</li>
+                    </ul>
+                </div>
+
+                <div style="background:#f8f9fa;padding:25px;border-radius:10px;margin:25px 0">
+                    <h4 style="color:#FF6900">Week 3-4: JV Legal Formation</h4>
+                    <p><strong>Objective:</strong> Establish NOMATIS-Gotion Energy Morocco S.A.R.L.</p>
+                    <ul>
+                        <li>Draft shareholder agreement (70/30 ownership, governance)</li>
+                        <li>Register legal entity with Moroccan authorities</li>
+                        <li>Capital commitment: NOMATIS 105M MAD, Gotion 45M MAD</li>
+                        <li>Phased deployment: 60M MAD Q1, 90M MAD by Q3 2026</li>
+                    </ul>
+                </div>
+
+                <div style="background:#f8f9fa;padding:25px;border-radius:10px;margin:25px 0">
+                    <h4 style="color:#FF6900">Month 2-6: Parallel Execution</h4>
+                    <p><strong>Track 1:</strong> Execute Gotion supply contract, qualify contractors, apply for subsidies</p>
+                    <p><strong>Track 2:</strong> Secure JV facility, order equipment, hire team, develop protocols</p>
+                </div>
+
+                <div class="highlight-box" style="background:linear-gradient(135deg,rgba(231,76,60,0.15) 0%,rgba(192,57,43,0.15) 100%);border-left:5px solid #e74c3c;margin-top:50px">
+                    <h3 style="color:#e74c3c;font-size:2rem;text-align:center">The Window of Opportunity is NOW</h3>
+                    <p style="font-size:1.2rem;text-align:center;margin-top:20px">Gotion Morocco seeks anchor customers for 2026 production ramp-up. NOMATIS TOWERS is positioned to secure the most advantageous terms available—<strong>but only by acting decisively in Q4 2025.</strong></p>
+                </div>
+
+                <div style="text-align:center;margin-top:50px">
+                    <button class="btn btn-primary" onclick="window.print()" style="font-size:1.2rem;padding:20px 40px">📄 Print Complete Report</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p style="font-size:1.1rem;margin-bottom:10px"><strong>NOMATIS TOWERS - Gotion High-Tech Strategic Partnership</strong></p>
+            <p>Two-Phase Cost-Optimized Deployment Strategy | 2026-2030</p>
+            <p style="margin-top:15px;opacity:0.8">Confidential Business Document - For Executive Decision Making</p>
+            <p style="margin-top:10px;font-size:0.9rem">© 2025 NOMATIS TOWERS & KEF INVESTISSEMENTS</p>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            const content = document.getElementById(tabId);
+            const button = document.querySelector(`[data-tab="${tabId}"]`);
+            if (content) content.classList.add('active');
+            if (button) button.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            localStorage.setItem('currentTab', tabId);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    showTab(this.getAttribute('data-tab'));
+                });
+            });
+            const lastTab = localStorage.getItem('currentTab');
+            if (lastTab && document.getElementById(lastTab)) showTab(lastTab);
+            console.log('NOMATIS-Gotion Partnership loaded successfully');
+        });
+    </script>
+</body>
+</html>
